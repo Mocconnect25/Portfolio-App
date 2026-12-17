@@ -17,7 +17,7 @@ export const LEGAL = {
   // While true, every legal page carries a notice that it is a draft awaiting review.
   // Set to false once the documents have been reviewed and approved.
   isDraft: false,
-  lastUpdated: '26 November 2026',
+  lastUpdated: '16 December 2026',
   minimumAge: 18,
   governingCourts: 'Andhra Pradesh, India',
 };
