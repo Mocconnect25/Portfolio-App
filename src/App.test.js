@@ -13,6 +13,10 @@ test('the home page says what the app does', () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/talk privately\.\s*shop locally\./i);
   expect(screen.getByRole('heading', { name: /order from the shops you trust/i })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: /your conversations stay yours/i })).toBeInTheDocument();
+  // Google's app verification looks for the app's name, its purpose and why it asks for Drive access
+  expect(document.title).toMatch(/^Mocc /);
+  expect(screen.getByText(/Mocc is a chat and calling app/)).toBeInTheDocument();
+  expect(screen.getByText(/in your own Google Drive/)).toBeInTheDocument();
   // the hero no longer carries a phone screenshot
   expect(screen.queryByAltText(/in the app/i)).not.toBeInTheDocument();
 });

@@ -51,7 +51,7 @@ function StepList({ icon: Icon, title, note, steps }) {
 
 export default function Home() {
   useEffect(() => {
-    document.title = COMPANY.shortName + ' | Chat, calls and local shopping';
+    document.title = `${COMPANY.appName} by ${COMPANY.shortName} | Chat, calls and local shopping`;
   }, []);
 
   return (
@@ -63,7 +63,7 @@ export default function Home() {
         <div className="mh-orb mh-orb-c" aria-hidden="true" />
         <div className="container mh-hero-inner">
           <p className="mh-pill">
-            <FaShieldAlt aria-hidden="true" /> End-to-end encrypted messaging and groups
+            <FaShieldAlt aria-hidden="true" /> {COMPANY.appName}: end-to-end encrypted messaging and groups
           </p>
           <h1>
             Talk privately.
@@ -71,8 +71,8 @@ export default function Home() {
             <span className="mh-grad">Shop locally.</span>
           </h1>
           <p className="mh-lead">
-            {COMPANY.appName} brings your loved ones, your groups and your neighbourhood shops into one app. Message and
-            call privately, and let shops share a price list you can order from in a few taps.
+            {COMPANY.appName} is a chat and calling app for Android that brings your loved ones, your groups and your
+            neighbourhood shops together. Message and call privately, and let shops share a price list you can order from in a few taps.
           </p>
           <div className="mh-actions">
             <Link className="mh-btn mh-btn-solid" to="/features">
@@ -119,7 +119,7 @@ export default function Home() {
       {/* Features */}
       <section className="mc-section">
         <div className="container">
-          <p className="mh-kicker">What's in the app</p>
+          <p className="mh-kicker">What's in {COMPANY.appName}</p>
           <h2 className="mc-center mh-title">Everything you need to stay close</h2>
           <p className="mc-center mc-sub">
             Chat and call the people you know, make groups, keep shared checklists, and shop from the stores near you.
@@ -171,6 +171,12 @@ export default function Home() {
             Photos, videos and files are stored on our servers behind short-lived links, and checklists are not
             end-to-end encrypted.{' '}
             <Link to="/legal/privacy-policy">Read the Privacy Policy</Link>
+          </p>
+          {/* Google asks for this on the home page of an app that uses Google sign-in. */}
+          <p className="mc-center mh-privacy-note">
+            Chat backup is optional. If you turn it on, {COMPANY.appName} asks to connect your Google account, only to
+            save your encrypted backup in a hidden app folder in your own Google Drive and to restore it. It cannot see
+            your other Drive files.
           </p>
         </div>
       </section>
