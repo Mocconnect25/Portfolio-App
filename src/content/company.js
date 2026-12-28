@@ -6,6 +6,7 @@ export const COMPANY = {
   shortName: 'MOC Connect',
   legalName: 'MOC Connect Private Limited',
   email: 'info@mocconnect.in',
+  playStore: 'https://play.google.com/store/apps/details?id=in.mocconnect.app',
   linkedIn: 'https://www.linkedin.com/company/moc-connect-pvt-ltd/',
   cin: 'U62090AP2025PTC120137',
   address: '1-1-1/12/A/B, 3rd line, Mittabazar, Barampet, Narasaraopet, Andhra Pradesh, India - 522601',

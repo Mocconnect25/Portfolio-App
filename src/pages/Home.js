@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaArrowRight, FaComments, FaLock, FaPhoneAlt, FaShieldAlt, FaStore, FaUser, FaUsers } from 'react-icons/fa';
+import { FaArrowRight, FaComments, FaGooglePlay, FaLock, FaPhoneAlt, FaShieldAlt, FaStore, FaUser, FaUsers } from 'react-icons/fa';
 import { COMPANY } from '../content/company';
 import { LIMITS } from '../content/features';
 import { CUSTOMER_STEPS, FEATURES, SHOP_STEPS } from '../content/product';
@@ -75,7 +75,10 @@ export default function Home() {
             neighbourhood shops together. Message and call privately, and let shops share a price list you can order from in a few taps.
           </p>
           <div className="mh-actions">
-            <Link className="mh-btn mh-btn-solid" to="/features">
+            <a className="mh-btn mh-btn-solid" href={COMPANY.playStore} target="_blank" rel="noreferrer">
+              <FaGooglePlay aria-hidden="true" /> Download on Google Play
+            </a>
+            <Link className="mh-btn mh-btn-glass" to="/features">
               Explore features <FaArrowRight aria-hidden="true" />
             </Link>
             <Link className="mh-btn mh-btn-glass" to="/company/about-moc">

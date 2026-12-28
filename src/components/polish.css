@@ -205,6 +205,11 @@
   height: 3px;
   background: linear-gradient(90deg, var(--mh-sky), var(--mh-warm-a), var(--mh-warm-b));
 }
+.mc-page .mc-footer a.mh-btn {
+  margin-top: 12px;
+  padding: 9px 16px;
+  white-space: nowrap;
+}
 .mc-footer-legal {
   border-top-color: rgba(255, 255, 255, 0.1);
 }

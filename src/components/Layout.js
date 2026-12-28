@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { FaGooglePlay } from 'react-icons/fa';
 import { COMPANY } from '../content/company';
 import { MENU, TOP_LINKS } from '../content/sitemap';
 import logo from './Images/moc-logo.svg';
@@ -103,6 +104,9 @@ function Footer() {
             <p>
               <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             </p>
+            <a className="mh-btn mh-btn-glass" href={COMPANY.playStore} target="_blank" rel="noreferrer">
+              <FaGooglePlay aria-hidden="true" /> Download {COMPANY.appName}
+            </a>
           </div>
           <div>
             <h2>Product</h2>

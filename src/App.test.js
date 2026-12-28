@@ -21,6 +21,15 @@ test('the home page says what the app does', () => {
   expect(screen.queryByAltText(/in the app/i)).not.toBeInTheDocument();
 });
 
+test('the app can be downloaded from the home page and from the footer of every page', () => {
+  const store = 'https://play.google.com/store/apps/details?id=in.mocconnect.app';
+  const { unmount } = openAt('/');
+  expect(screen.getByRole('link', { name: 'Download on Google Play' })).toHaveAttribute('href', store);
+  unmount();
+  openAt('/support/help');
+  expect(screen.getByRole('link', { name: 'Download Mocc' })).toHaveAttribute('href', store);
+});
+
 test('the features page lists the free features and what Premium adds', () => {
   openAt('/features');
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/everything in one app/i);
