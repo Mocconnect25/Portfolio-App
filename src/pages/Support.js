@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaEnvelope, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { PageHeader } from '../components/Layout';
 import { COMPANY, SUPPORT } from '../content/company';
 import { DELETION, HELP_TOPICS } from '../content/support';
@@ -78,6 +78,7 @@ export function ContactUs() {
 }
 
 export function Help() {
+  const { hash } = useLocation(); // the app links straight to an answer, which is then open
   return (
     <>
       <PageHeader eyebrow="User Support" title="Help & Support" intro="Answers to the questions we hear most often." />
@@ -87,7 +88,7 @@ export function Help() {
             <section key={topic.title} className="mc-faq-topic">
               <h2>{topic.title}</h2>
               {topic.questions.map(item => (
-                <details key={item.q} className="mc-faq">
+                <details key={item.q} id={item.id} className="mc-faq" open={Boolean(item.id) && hash === `#${item.id}`}>
                   <summary>{item.q}</summary>
                   {item.a.map((paragraph, i) => (
                     <p key={i}>{paragraph}</p>

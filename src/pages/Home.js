@@ -122,7 +122,7 @@ export default function Home() {
           <p className="mh-kicker">What's in {COMPANY.appName}</p>
           <h2 className="mc-center mh-title">Everything you need to stay close</h2>
           <p className="mc-center mc-sub">
-            Chat and call the people you know, make groups, keep shared checklists, and shop from the stores near you.
+            Chat and call the people you know, make groups, share stories, keep your own notes and reminders, and shop from the stores near you.
           </p>
           <div className="row g-4 mt-1">
             {FEATURES.map(({ icon: Icon, title, text }) => (
@@ -168,7 +168,7 @@ export default function Home() {
             ))}
           </div>
           <p className="mc-center mh-privacy-note">
-            Photos, videos and files are stored on our servers behind short-lived links, and checklists are not
+            Photos, videos and files are stored on our servers behind short-lived links, and price lists are not
             end-to-end encrypted.{' '}
             <Link to="/legal/privacy-policy">Read the Privacy Policy</Link>
           </p>

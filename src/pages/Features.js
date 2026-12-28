@@ -81,7 +81,7 @@ export default function Features() {
             <span className="mf-grad">Free to start.</span>
           </h1>
           <p className="mf-lead">
-            Call, message and make groups with the people you know. Keep shared checklists. Go Premium when you run a
+            Call, message, make groups and share stories with the people you know. Go Premium when you run a
             shop and want to take orders.
           </p>
           <ul className="mf-jump" aria-label="Jump to a feature">

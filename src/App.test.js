@@ -16,7 +16,7 @@ test('the home page says what the app does', () => {
   // Google's app verification looks for the app's name, its purpose and why it asks for Drive access
   expect(document.title).toMatch(/^Mocc /);
   expect(screen.getByText(/Mocc is a chat and calling app/)).toBeInTheDocument();
-  expect(screen.getByText(/in your own Google Drive/)).toBeInTheDocument();
+  expect(screen.getByText(/hidden app folder in your own Google Drive/)).toBeInTheDocument();
   // the hero no longer carries a phone screenshot
   expect(screen.queryByAltText(/in the app/i)).not.toBeInTheDocument();
 });
@@ -27,12 +27,11 @@ test('the features page lists the free features and what Premium adds', () => {
   expect(document.title).toMatch(/features & premium/i);
   expect(screen.getByRole('table')).toBeInTheDocument();
   expect(screen.queryByText(/walkthrough/i)).not.toBeInTheDocument();
-  for (const name of ['Calling', 'Messaging', 'Grouping', 'Security', 'Checklist']) {
+  for (const name of ['Calling', 'Messaging', 'Grouping', 'Stories', 'Your own chat', 'Chat backup', 'Security']) {
     expect(screen.getByRole('heading', { name })).toBeInTheDocument();
   }
   expect(screen.getByRole('heading', { name: /premium list creation/i })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: /checking the orders/i })).toBeInTheDocument();
-  expect(screen.getByText(/^Checklists are not end-to-end encrypted/)).toBeInTheDocument();
   expect(screen.getByText(/End-to-end encrypted one-to-one messages/)).toBeInTheDocument();
 });
 
@@ -63,6 +62,26 @@ test('every legal page in the menu has a document, and each shows its sections',
 test('an unknown address shows the not-found page', () => {
   openAt('/legal/no-such-document');
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/page not found/i);
+});
+
+test('a shared price list link opens the Mocc app', () => {
+  const { unmount } = openAt('/list/join/Ab3dEf7hJkLmNpQrStUv2x');
+  const href = screen.getByRole('link', { name: 'Open in Mocc' }).getAttribute('href');
+  expect(href).toMatch(/^intent:\/\/list\/join\/Ab3dEf7hJkLmNpQrStUv2x#Intent;scheme=moc;package=in\.mocconnect\.app;/);
+  unmount();
+  openAt('/list/join/bad;code');
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/page not found/i);
+});
+
+test('the app can open the help page at one answer', () => {
+  window.HTMLElement.prototype.scrollIntoView = jest.fn();
+  for (const id of ['waiting-for-message', 'message-cannot-be-opened']) {
+    const { container, unmount } = openAt(`/support/help#${id}`);
+    const open = container.querySelectorAll('details[open]');
+    expect(open).toHaveLength(1);
+    expect(open[0].id).toBe(id);
+    unmount();
+  }
 });
 
 test('a header menu opens to show its pages', () => {

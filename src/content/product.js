@@ -4,19 +4,22 @@ import {
   FaPhoneAlt,
   FaUsers,
   FaLock,
-  FaClipboardCheck,
+  FaCloudUploadAlt,
+  FaHistory,
+  FaShoppingBasket,
+  FaUserLock,
   FaStore,
 } from 'react-icons/fa';
 import { LIMITS } from './features';
 
 export const SHOP_STEPS = [
-  ['Create your price list', 'Add the items you sell, with the quantity and price for each.'],
-  ['Share it with your customers', 'Pick customers from your contacts. They see your list in the app.'],
+  ['Create your price list', 'Type the items you sell with quantity and price, or upload them from an Excel file.'],
+  ['Share it with your customers', 'Pick customers from your contacts, send a link, or show a QR code in your shop.'],
   ['Receive orders in chat', 'Each order arrives as a clear list of items and quantities, ready to pack.'],
 ];
 
 export const CUSTOMER_STEPS = [
-  ["Open your shop's list", 'See what the shop sells and what each item costs before you order.'],
+  ["Open your shop's list", 'Tap the shop\'s link, scan its QR code, or open the list in your chat with the shop.'],
   ['Choose items and quantities', 'Tick what you need and set how much of each.'],
   ['Send the order', 'The shop gets it straight away. Pick it up, or arrange delivery with the shop.'],
 ];
@@ -45,9 +48,24 @@ export const FEATURES = [
     text: 'End-to-end encrypted messages, in one-to-one chats and in groups, so you can talk privately with your loved ones. Block or report anyone.',
   },
   {
-    icon: FaClipboardCheck,
-    title: 'Checklists',
-    text: 'Shared lists for groceries, trips and chores. Not encrypted, so keep private details out of them.',
+    icon: FaHistory,
+    title: 'Stories',
+    text: 'Share a photo, video, audio clip or text for 24 hours, with the contacts you choose.',
+  },
+  {
+    icon: FaUserLock,
+    title: 'Your own chat',
+    text: 'Tasks with reminders, notes, passwords and dues, kept on your phone and only for you.',
+  },
+  {
+    icon: FaCloudUploadAlt,
+    title: 'Chat backup',
+    text: 'An encrypted backup in your own Google Drive, so your chats come back on a new phone.',
+  },
+  {
+    icon: FaShoppingBasket,
+    title: 'Easy ordering',
+    text: 'Open a shop’s price list from a link or QR code, choose items, and send the order in chat.',
   },
   {
     icon: FaStore,

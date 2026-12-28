@@ -4,7 +4,32 @@ import { LIMITS } from './features';
 const { appName: APP, email: EMAIL } = COMPANY;
 
 // Help & Support: questions grouped by topic. Each answer is a list of paragraphs.
+// The app links to the answers that have an id (/support/help#waiting-for-message): keep those ids.
 export const HELP_TOPICS = [
+  {
+    title: 'Messages that do not open',
+    questions: [
+      {
+        id: 'waiting-for-message',
+        q: 'It says "Waiting for this message". What should I do?',
+        a: [
+          'Every message is locked with a key that only the phones in the chat have. This note means the message reached your phone, but the key to open it did not. It usually happens after someone reinstalled the app or changed phones, or when a phone was offline.',
+          `In a one-to-one chat, first check that you are online. ${APP} then asks the sender's phone to lock the message again for you. Ask the sender to open ${APP} with an internet connection. The message then opens by itself.`,
+          'In a group, open the group while you are online, so that your phone can collect the group key.',
+          `Update ${APP} on both phones from the Play Store. If the message still does not open, ask the sender to send it again. We cannot open it for you, because we do not have the key.`,
+        ],
+      },
+      {
+        id: 'message-cannot-be-opened',
+        q: 'I am no longer in a group, and a message in it cannot be opened. Why?',
+        a: [
+          'Someone added you to the group and sent a message, but you were removed or left before your phone received the group key. Only members can get that key. When the last member leaves a group, the group, its messages and its keys are also deleted from our servers.',
+          'That message cannot be recovered on your phone. Ask the person who sent it to send it to you again in a one-to-one chat, or to add you to a group again and send it there.',
+          'The chat stays on your phone, but you cannot send messages in it because you are no longer a member. If you still see a message box there, or the group looks like a one-to-one chat, update the app from the Play Store. To remove the chat, press and hold it in the chat list and choose delete.',
+        ],
+      },
+    ],
+  },
   {
     title: 'Signing in',
     questions: [
@@ -39,7 +64,14 @@ export const HELP_TOPICS = [
       {
         q: 'How do I share my price list with customers?',
         a: [
-          'Subscribe to Premium, create a list, add your items with quantity and price, then share the list with customers by choosing them from your contacts. They need to have the app installed.',
+          'Subscribe to Premium, create a list, add your items with quantity and price, then choose customers from your contacts. You can also skip that step and share the list later.',
+          'You can also show or print the list\'s QR code, or send its link in any app. Customers without the app are taken to the Play Store to install it.',
+        ],
+      },
+      {
+        q: 'Can I add my items from Excel?',
+        a: [
+          'Yes. When you create a Premium list, choose an Excel (.xlsx) or CSV file. The screen shows the column names your file needs. Only the item name is required, and you can check everything before you save the list.',
         ],
       },
       {
@@ -60,7 +92,7 @@ export const HELP_TOPICS = [
       {
         q: 'What happens if my Premium payment fails?',
         a: [
-          'Premium is paused until a payment succeeds. Your account, chats and lists are kept, but your priced lists are locked: they appear greyed out and cannot be opened by you or your customers. They open again as soon as Premium is active. Plain checklists are not affected. See the Refund & Cancellation Policy.',
+          'Premium is paused until a payment succeeds. Your account, chats and lists are kept, but your priced lists are locked: they appear greyed out and cannot be opened by you or your customers. They open again as soon as Premium is active. See the Refund & Cancellation Policy.',
         ],
       },
       {
@@ -72,6 +104,12 @@ export const HELP_TOPICS = [
   {
     title: 'For customers',
     questions: [
+      {
+        q: 'How do I get a shop\'s price list?',
+        a: [
+          'The shop can share it with you directly, and it then appears in your chat with the shop. You can also tap the link the shop sent you, or open the menu (⋮) on the chats screen, choose "Scan list QR" and scan the shop\'s code.',
+        ],
+      },
       {
         q: 'How do I order from a shop?',
         a: [
@@ -117,7 +155,7 @@ export const HELP_TOPICS = [
         q: 'Can anyone else read my messages?',
         a: [
           'The text of one-to-one and group messages is end-to-end encrypted: it is locked on your phone and opened only on the phones of the people in the chat, so we cannot read it. Group calls are end-to-end encrypted too. Calls are not recorded.',
-          'Photos, videos and files you send are stored on our servers behind short-lived links, and checklists are not end-to-end encrypted. See the Privacy Policy.',
+          'Photos, videos and files you send are stored on our servers behind short-lived links, and price lists are not end-to-end encrypted. See the Privacy Policy.',
         ],
       },
       {
@@ -150,6 +188,30 @@ export const HELP_TOPICS = [
     ],
   },
   {
+    title: 'Stories, your own chat and backup',
+    questions: [
+      {
+        q: 'Who can see my story?',
+        a: [
+          'You choose, from your contacts. A story shows only when you both have each other\'s number saved, and it disappears after 24 hours. Your own story shows you who has viewed it.',
+        ],
+      },
+      {
+        q: 'What is the chat called "You"?',
+        a: [
+          'It is a chat with yourself, for messages, tasks with reminders, notes, passwords and dues. It is kept on your phone and is never sent to our servers. If chat backup is on, it is included in your encrypted Google Drive backup.',
+        ],
+      },
+      {
+        q: 'How do I back up my chats and get them back?',
+        a: [
+          'Open Settings, then Chat backup, and connect your Google account. Choose daily, weekly or monthly, or back up whenever you like. The backup is encrypted on your phone and saved in your own Google Drive.',
+          'On a new phone, sign in with the same number and the same Google account. The app offers to restore your backup.',
+        ],
+      },
+    ],
+  },
+  {
     title: 'Your account',
     questions: [
       {
@@ -165,8 +227,8 @@ export const HELP_TOPICS = [
       {
         q: 'What is the difference between a Normal and a Premium account?',
         a: [
-          `Every account starts as Normal. A Normal account can create up to ${LIMITS.normalMaxLists} lists and share each list with up to ${LIMITS.normalMaxPeoplePerList} people.`,
-          'Premium is the paid plan for shop owners. It adds priced lists and removes both limits. Your current plan is shown in Settings, under Subscription.',
+          'Every account starts as Normal: chats, calls, groups, stories and ordering from shops, all free.',
+          'Premium is the paid plan for shop owners. It adds price lists that customers can order from. Your current plan is shown in Settings, under Subscription.',
         ],
       },
     ],

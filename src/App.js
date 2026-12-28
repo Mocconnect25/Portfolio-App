@@ -8,6 +8,7 @@ import AboutMoc from './pages/AboutMoc';
 import AboutUs from './pages/AboutUs';
 import LegalPage from './pages/LegalPage';
 import { ContactUs, DeleteAccount, Grievance, Help } from './pages/Support';
+import JoinList from './pages/JoinList';
 import NotFound from './pages/NotFound';
 
 // The addresses here match the menus in src/content/sitemap.js.
@@ -27,6 +28,7 @@ function App() {
           <Route path="/support/grievance-redressal" element={<Grievance />} />
           <Route path="/company/about-moc" element={<AboutMoc />} />
           <Route path="/company/about-us" element={<AboutUs />} />
+          <Route path="/list/join/:code" element={<JoinList />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

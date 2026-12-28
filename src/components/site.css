@@ -41,7 +41,8 @@
 }
 
 /* Sections start below the fixed navigation bar when jumped to */
-.mc-page section {
+.mc-page section,
+.mc-page details {
   scroll-margin-top: var(--mc-nav-h);
 }
 .mc-section {
