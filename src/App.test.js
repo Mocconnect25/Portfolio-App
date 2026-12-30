@@ -76,7 +76,7 @@ test('an unknown address shows the not-found page', () => {
 test('a shared price list link opens the Mocc app', () => {
   const { unmount } = openAt('/list/join/Ab3dEf7hJkLmNpQrStUv2x');
   const href = screen.getByRole('link', { name: 'Open in Mocc' }).getAttribute('href');
-  expect(href).toMatch(/^intent:\/\/list\/join\/Ab3dEf7hJkLmNpQrStUv2x#Intent;scheme=moc;package=in\.mocconnect\.app;/);
+  expect(href).toMatch(/^intent:\/\/list\/join\/Ab3dEf7hJkLmNpQrStUv2x#Intent;scheme=moc;S\.browser_fallback_url=https%3A%2F%2Fplay\.google\.com/);
   unmount();
   openAt('/list/join/bad;code');
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/page not found/i);
@@ -87,7 +87,7 @@ test('a chat link opens the chat with that number in the Mocc app', () => {
     const { unmount } = openAt(address);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('+91 98765 43210');
     expect(screen.getByRole('link', { name: 'Open chat' }).getAttribute('href')).toMatch(
-      /^intent:\/\/chat\/919876543210#Intent;scheme=moc;package=in\.mocconnect\.app;/,
+      /^intent:\/\/chat\/919876543210#Intent;scheme=moc;S\.browser_fallback_url=https%3A%2F%2Fplay\.google\.com/,
     );
     unmount();
   }

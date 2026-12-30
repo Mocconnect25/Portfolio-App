@@ -40,3 +40,10 @@ export const SUPPORT = {
   grievanceAcknowledgeHours: 24,
   grievanceResolveDays: 15,
 };
+
+/**
+ * A button's address that opens `path` in Mocc or Mocc Merchant, whichever is on the phone (no app is
+ * named, so Android asks when both are). Without either, the Play Store.
+ */
+export const openInMocc = path =>
+  `intent://${path}#Intent;scheme=moc;S.browser_fallback_url=${encodeURIComponent(COMPANY.playStore)};end`;
