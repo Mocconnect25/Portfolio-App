@@ -82,6 +82,19 @@ test('a shared price list link opens the Mocc app', () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/page not found/i);
 });
 
+test('a chat link opens the chat with that number in the Mocc app', () => {
+  for (const address of ['/chat/919876543210', '/chat/9876543210', '/chat/+91%2098765%2043210']) {
+    const { unmount } = openAt(address);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('+91 98765 43210');
+    expect(screen.getByRole('link', { name: 'Open chat' }).getAttribute('href')).toMatch(
+      /^intent:\/\/chat\/919876543210#Intent;scheme=moc;package=in\.mocconnect\.app;/,
+    );
+    unmount();
+  }
+  openAt('/chat/12345');
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/page not found/i);
+});
+
 test('the app can open the help page at one answer', () => {
   window.HTMLElement.prototype.scrollIntoView = jest.fn();
   for (const id of ['waiting-for-message', 'message-cannot-be-opened']) {
