@@ -12,7 +12,7 @@ export const privacyPolicy = {
     {
       h: 'Who we are',
       items: [
-        `${APP} is operated by ${CO} ("we", "us"), registered in India (CIN ${COMPANY.cin}). This policy explains how we handle personal information when you use the ${APP} mobile app and this website.`,
+        `${APP} is operated by ${CO} ("we", "us"), registered in India (CIN ${COMPANY.cin}). This policy explains how we handle personal information when you use the ${APP} mobile app, the ${APP} Merchant app for shop owners, and this website.`,
         `If you have a question about this policy or your information, write to ${EMAIL}.`,
       ],
     },
@@ -24,10 +24,13 @@ export const privacyPolicy = {
           'Your mobile number, which is your account. We send a one-time code by SMS to confirm it.',
           'Your display name, and optionally an email address and a profile photo.',
           'Lists and orders: item names, quantities, prices, who a list is shared with, and, for shop owners, the picture chosen for a Premium list.',
+          'Orders from a shop: the name and phone number for the order and, for a delivery, the address, its place on the map if you set it, and any note. Delivery addresses you save are kept so you can use them again.',
+          'Shops: for shop owners, the shop\u2019s name, address, phone number, opening hours, GST number if it has one, products, stock and bills.',
+          'Employees of a shop: the name and mobile number the shop owner enters to add someone, whether that person accepted, and the orders given to them to deliver.',
           'Groups: the name of a group, who its members and admins are, and when people joined or left.',
           'Reports and blocks: if you report or block someone, we keep the report (who it is about, the reason you chose and the details you give) so we can review it.',
           'Photos, videos and files you choose to send in a chat.',
-          'Your location, only when you choose to share it in a chat.',
+          'Your location, only when you choose to share it in a chat or to fill in a delivery address or the place of your shop.',
         ],
         'Information the app needs to work:',
         [
@@ -69,7 +72,8 @@ export const privacyPolicy = {
           'To create your account and sign you in.',
           'To deliver messages, calls, lists and orders between you and the people you choose.',
           'To show which of your contacts use the app.',
-          'To send notifications about messages, calls and orders.',
+          'To let a shop prepare your order, and to let the person who delivers it find and call you.',
+          'To send notifications about messages, calls, orders and deliveries.',
           'To manage Premium subscriptions.',
           'To check, on Android, that the SIM of your registered number is in your phone (SIM binding), as required by the Department of Telecommunications, and to keep a record of those checks.',
           'To keep the service secure, prevent misuse, and fix problems.',
@@ -81,7 +85,9 @@ export const privacyPolicy = {
     {
       h: 'Who we share information with',
       items: [
-        'Other users, as part of using the app: your name, profile photo and number are visible to people you chat with or who have your number; a shop owner sees the orders you send; customers see the lists a shop shares with them.',
+        'Other users, as part of using the app: your name, profile photo and number are visible to people you chat with or who have your number; a shop owner sees the orders you send, with the name, phone number and address on them; customers see the lists, products, address, phone number and opening hours a shop shares with them.',
+        `The person who delivers your order: a shop can give your order to one of its employees, who uses their own ${APP} account. Before accepting it, they see the shop, the items, the total and about how far away it is. Only after accepting do they see your name, phone number, address, map location and note. The app stops showing them these details when the order is delivered, cancelled or given back to the shop. The shop chooses its employees and is responsible for them.`,
+        'If you work for a shop: the shop owner sees the name and number they entered for you, whether you accepted, and which orders you accepted, picked up and delivered. You are added only if you accept in the app, and you can stop at any time.',
         'Service providers that help us run the app, who may only use the information to provide their service to us:',
         [
           'mySMSmantra, our SMS provider, to deliver login codes.',
@@ -103,7 +109,7 @@ export const privacyPolicy = {
           'Contacts: to find people you know on the app.',
           'Camera and microphone: to take photos and make voice and video calls.',
           'Photos and media: to send pictures, videos and files you pick.',
-          'Location: to share your position in a chat when you ask it to.',
+          'Location: to share your position in a chat, or to fill in a delivery address or the place of your shop, when you ask it to.',
           'Phone (Android): to check that the SIM of your registered number is in your phone. Without it, SIM binding cannot be done and the app stays locked.',
           'Notifications: to tell you about new messages, calls and orders.',
         ],
@@ -116,6 +122,8 @@ export const privacyPolicy = {
       items: [
         'We keep your account information for as long as your account exists. Login codes expire within minutes. Undelivered messages are kept until they are delivered or expire.',
         `When you delete your account in the app, your information is deleted straight away. If you ask us to delete it by email, we do so within ${SUPPORT.deletionWithinDays} days. In both cases we keep records we must keep by law, such as payment and tax records.`,
+        'A shop keeps the orders you placed with it, with the name, phone number and address on them, so it can deal with questions, returns and its accounts. When you delete your account, these details are removed from your orders and your saved addresses are deleted. The shop keeps its bills, which do not have your name, number or address.',
+        'If you work for a shop, your record is deleted when the shop removes you or you delete your account. The shop\u2019s finished orders show the name of the person who delivered them until that person deletes their account.',
         'Reports about a user are kept after they are made, even if the user or the person who reported them later deletes their account, so that we can keep other users safe. A report you made is no longer linked to your account once you delete it.',
         'SIM binding check results are kept with the login session they belong to and are deleted with your account.',
         'The key that opens your chat backup is kept for as long as your account exists and is deleted with it. Your backup in Google Drive stays there until you delete it.',
@@ -140,6 +148,7 @@ export const privacyPolicy = {
           'Choose who sees your last seen and online status in Settings, Privacy.',
           'Turn chat backup to Google Drive on or off, and delete the backup from your Google Drive.',
           'Withdraw consent for contacts, location, camera, microphone or notifications in your phone settings.',
+          'Change or delete your saved delivery addresses when you order, and stop working for a shop under Orders to deliver.',
           'Delete your account. See the Delete My Account page.',
           'Raise a complaint with our Grievance Officer. See the Grievance Redressal page.',
           'Nominate another person to exercise your rights if you are unable to.',

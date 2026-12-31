@@ -113,7 +113,8 @@ export const shopOwnerAgreement = {
     {
       h: 'Customer information',
       items: [
-        'You will see the names, numbers and orders of customers who deal with you. Use this information only to serve those customers. Do not sell it, share it, or use it to contact them about anything unrelated without their permission.',
+        'You will see the names, numbers, addresses and orders of customers who deal with you. Use this information only to serve those customers. Do not sell it, share it, or use it to contact them about anything unrelated without their permission. The one exception is the person who delivers an order: give an order only to an employee you trust, and only for that delivery.',
+        'Add someone as an employee only if they work for you. You are responsible for how your employees treat customers and their information. Remove a person in the app when they stop working for you.',
       ],
     },
     {
