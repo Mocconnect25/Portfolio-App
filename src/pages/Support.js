@@ -116,7 +116,7 @@ export function DeleteAccount() {
       <PageHeader
         eyebrow="User Support"
         title="Delete my account"
-        intro={`How to delete your ${COMPANY.appName} account and the information linked to it.`}
+        intro={`How to delete your ${COMPANY.appName} or ${COMPANY.appName} Merchant account and the information linked to it. Both apps use the same account, so deleting it in one app deletes it for both.`}
       />
       <section className="mc-section">
         <div className="container mc-narrow">
