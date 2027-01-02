@@ -251,9 +251,9 @@ export const DELETION = {
   deleted: [
     'Your profile: name, mobile number, email address and profile photo.',
     'Your login sessions and notification token.',
-    'Your saved delivery addresses, and your name, number and address on orders you placed with shops. Orders still in progress are cancelled.',
+    'Your saved delivery addresses, and your name, number and address on orders you placed with shops. Orders still in progress are cancelled. If an amount is still to be settled with a shop, the shop keeps your name and number in its accounts.',
     'Your record as an employee of a shop. Orders you had not delivered yet go back to the shop.',
-    'Your shop, if you have one: its details, products, stock and employees. Orders still in progress are cancelled. Its bills are kept, without customer details.',
+    'Your shop, if you have one: its details, products, stock, customers and employees. Orders still in progress are cancelled. Its bills are kept, without customer details.',
     'Lists you created, including their pictures, and your place on lists shared with you.',
     'Your Premium subscription is cancelled so you are not charged again.',
     'Your place in groups, and the sealed group keys held for you on our servers.',
